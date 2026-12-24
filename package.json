@@ -1,6 +1,6 @@
 {
   "name": "mandate-of-heaven-english-fix",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Complete English localization patch, missing subtitle restorer (615 VTTs across Ch 0-7), flowchart logic fix, and 100% achievement/ending compatibility mod for Mandate of Heaven (江山北望 / Jiangshan Beiwang, Steam App 3831120) on Windows, macOS, and Linux.",
   "author": "kuncung38",
   "license": "MIT",

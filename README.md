@@ -1,7 +1,7 @@
 # Mandate of Heaven (江山北望 / Jiangshan Beiwang) — Complete English Patch, Subtitle & Flowchart Fix Mod
 
 [![Game Version](https://img.shields.io/badge/Game%20Version-v2.0.2-blue.svg)](https://store.steampowered.com/app/3831120/)
-[![Mod Version](https://img.shields.io/badge/Mod%20Version-v2.1.0-brightgreen.svg)](https://github.com/kuncung38/mandate-of-heaven-english-fix/releases)
+[![Mod Version](https://img.shields.io/badge/Mod%20Version-v2.1.1-brightgreen.svg)](https://github.com/kuncung38/mandate-of-heaven-english-fix/releases)
 [![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20macOS%20%7C%20Linux%20%2F%20Steam%20Deck-lightgrey.svg)](#installation)
 [![Steam App ID](https://img.shields.io/badge/Steam%20App%20ID-3831120-orange.svg)](https://store.steampowered.com/app/3831120/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -125,11 +125,11 @@ Tested end-to-end across **all 8 chapters (Chapters 0–7)**, **613 videos**, **
 
 ### Windows (1-Click Installer — Recommended)
 1. Download `English_Fix_Mod.zip` from the [Releases](https://github.com/kuncung38/mandate-of-heaven-english-fix/releases) tab (or clone this repository).
-2. Extract the archive directly into your game directory:
+2. Extract the archive into a subfolder inside your game directory (e.g., `Steam\steamapps\common\江山北望\English_Fix_Mod\`) — or directly into `Steam\steamapps\common\江山北望\`:
    ```text
-   Steam\steamapps\common\江山北望\
+   Steam\steamapps\common\江山北望\English_Fix_Mod\
    ```
-3. Run `install.bat`. It automatically backs up your original files (`.original`), installs the patched `app.asar`, and deploys all 8 `chapter*_en.pack` files.
+3. Run `install.bat`. If extracted to a subfolder, it automatically backs up your original files (`.original`) and installs the patched `app.asar` + all 8 `chapter*_en.pack` files. If extracted directly into the game root, it verifies all mod files are in place.
 4. Launch the game from Steam — it boots directly into English.
 
 ### macOS & Linux / Steam Deck (`install.sh`)

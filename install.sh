@@ -39,8 +39,10 @@ echo ""
 
 echo "1. Backing up original files (if not already backed up)..."
 if [ -f "$TARGET_RES/app.asar" ] && [ ! -f "$TARGET_RES/app.asar.original" ]; then
-    cp "$TARGET_RES/app.asar" "$TARGET_RES/app.asar.original"
-    echo "  - Backed up app.asar -> app.asar.original"
+    if [ ! "$SCRIPT_DIR/resources/app.asar" -ef "$TARGET_RES/app.asar" ]; then
+        cp "$TARGET_RES/app.asar" "$TARGET_RES/app.asar.original"
+        echo "  - Backed up app.asar -> app.asar.original"
+    fi
 fi
 
 for i in {0..7}; do
@@ -49,8 +51,10 @@ for i in {0..7}; do
         PACK="$TARGET_RES/chapter${i}_en.pack"
     fi
     if [ -f "$PACK" ] && [ ! -f "${PACK}.original" ]; then
-        cp "$PACK" "${PACK}.original"
-        echo "  - Backed up $(basename "$PACK")"
+        if [ ! "$SCRIPT_DIR/chapter${i}_en.pack" -ef "$PACK" ]; then
+            cp "$PACK" "${PACK}.original"
+            echo "  - Backed up $(basename "$PACK")"
+        fi
     fi
 done
 
@@ -64,8 +68,12 @@ elif [ -f "$SCRIPT_DIR/app.asar" ]; then
 fi
 
 if [ -n "$MOD_APP_ASAR" ]; then
-    cp -f "$MOD_APP_ASAR" "$TARGET_RES/app.asar"
-    echo "  [OK] Installed patched app.asar"
+    if [ "$MOD_APP_ASAR" -ef "$TARGET_RES/app.asar" ]; then
+        echo "  [OK] app.asar already in place"
+    else
+        cp -f "$MOD_APP_ASAR" "$TARGET_RES/app.asar"
+        echo "  [OK] Installed patched app.asar"
+    fi
 fi
 
 MOD_UNPACKED=""
@@ -74,8 +82,12 @@ if [ -d "$SCRIPT_DIR/resources/app.asar.unpacked" ]; then
 fi
 
 if [ -n "$MOD_UNPACKED" ]; then
-    cp -rf "$MOD_UNPACKED" "$TARGET_RES/"
-    echo "  [OK] Installed multi-platform native libraries (Linux & macOS)"
+    if [ "$MOD_UNPACKED" -ef "$TARGET_RES/app.asar.unpacked" ]; then
+        echo "  [OK] app.asar.unpacked already in place"
+    else
+        cp -rf "$MOD_UNPACKED" "$TARGET_RES/"
+        echo "  [OK] Installed multi-platform native libraries (Linux & macOS)"
+    fi
 fi
 
 echo ""
@@ -83,12 +95,16 @@ echo "3. Installing optimized English subtitle packs..."
 for i in {0..7}; do
     SRC_PACK="$SCRIPT_DIR/chapter${i}_en.pack"
     if [ -f "$SRC_PACK" ]; then
-        cp -f "$SRC_PACK" "$TARGET_DIR/"
+        if [ "$SRC_PACK" -ef "$TARGET_DIR/chapter${i}_en.pack" ]; then
+            echo "  [OK] chapter${i}_en.pack already in place"
+        else
+            cp -f "$SRC_PACK" "$TARGET_DIR/"
+            echo "  [OK] Installed chapter${i}_en.pack"
+        fi
         # For macOS if packs live inside Resources
         if [ -d "$TARGET_RES" ] && [ "$TARGET_RES" != "$TARGET_DIR/resources" ] && [ -f "$TARGET_RES/chapter${i}_en.pack.original" ]; then
             cp -f "$SRC_PACK" "$TARGET_RES/"
         fi
-        echo "  [OK] Installed chapter${i}_en.pack"
     fi
 done
 

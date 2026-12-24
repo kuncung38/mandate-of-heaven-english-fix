@@ -5,15 +5,17 @@ echo   Mandate of Heaven (江山北望) - Complete English Fix Mod
 echo ========================================================
 echo.
 
-set "TARGET_DIR=%~dp0"
-if exist "%TARGET_DIR%resources\app.asar" (
-    cd /d "%TARGET_DIR%"
-) else if exist "%~dp0..\resources\app.asar" (
-    cd /d "%~dp0.."
-    set "TARGET_DIR=%CD%\"
+set "SRC_DIR=%~dp0"
+if "%SRC_DIR:~-1%"=="\" set "SRC_DIR=%SRC_DIR:~0,-1%"
+
+if exist "%SRC_DIR%\resources\app.asar" (
+    cd /d "%SRC_DIR%"
+) else if exist "%SRC_DIR%\..\resources\app.asar" (
+    cd /d "%SRC_DIR%\.."
 )
 
-echo Installing mod to: %CD%
+set "GAME_DIR=%CD%"
+echo Installing mod to: %GAME_DIR%
 echo.
 
 if not exist "resources\app.asar" (
@@ -22,6 +24,30 @@ if not exist "resources\app.asar" (
     echo   ...\steamapps\common\江山北望\
     pause
     exit /b 1
+)
+
+if /i "%SRC_DIR%"=="%GAME_DIR%" (
+    echo [INFO] Mod files were extracted directly into the game root folder.
+    echo        Skipping self-copy and verifying installed files...
+    echo.
+    if exist "resources\app.asar" (
+        echo   [OK] resources\app.asar is present.
+    )
+    for %%I in (0 1 2 3 4 5 6 7) do (
+        if exist "chapter%%I_en.pack" (
+            echo   [OK] chapter%%I_en.pack is present.
+        ) else (
+            echo   [WARN] chapter%%I_en.pack is missing!
+        )
+    )
+    echo.
+    echo ========================================================
+    echo   Installation Verified!
+    echo   Launch the game directly from Steam.
+    echo   Default language will be English.
+    echo ========================================================
+    pause
+    exit /b 0
 )
 
 echo 1. Backing up original files (if not already backed up)...
@@ -40,23 +66,23 @@ for %%I in (0 1 2 3 4 5 6 7) do (
 )
 
 echo.
-echo 2. Installing patched English engine & native libraries...
-copy /y "%~dp0resources\app.asar" "resources\app.asar" >nul
+echo 2. Installing patched English engine ^& native libraries...
+copy /y "%SRC_DIR%\resources\app.asar" "resources\app.asar" >nul
 if %errorlevel% neq 0 (
     echo [ERROR] Failed to overwrite resources\app.asar. Is the game running?
     pause
     exit /b 1
 )
-if exist "%~dp0resources\app.asar.unpacked" (
-    xcopy /y /e /i /q "%~dp0resources\app.asar.unpacked" "resources\app.asar.unpacked" >nul
+if exist "%SRC_DIR%\resources\app.asar.unpacked" (
+    xcopy /y /e /i /q "%SRC_DIR%\resources\app.asar.unpacked" "resources\app.asar.unpacked" >nul
 )
 echo   [OK] resources\app.asar and native libraries installed successfully.
 
 echo.
 echo 3. Installing optimized English subtitle packs...
 for %%I in (0 1 2 3 4 5 6 7) do (
-    if exist "%~dp0chapter%%I_en.pack" (
-        copy /y "%~dp0chapter%%I_en.pack" "chapter%%I_en.pack" >nul
+    if exist "%SRC_DIR%\chapter%%I_en.pack" (
+        copy /y "%SRC_DIR%\chapter%%I_en.pack" "chapter%%I_en.pack" >nul
         echo   [OK] Installed chapter%%I_en.pack
     )
 )
